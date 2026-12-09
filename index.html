@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Учебное портфолио по веб-разработке. Автор — Кирпиков М.Н.">
   <title>Кирпиков М.Н — веб-портфолио</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="dist/css/main.css">
+  <script src="js/theme.js"></script>
   <script defer src="js/vendor/jquery.min.js"></script>
   <script defer src="js/script.js"></script>
 </head>
@@ -15,6 +16,7 @@
     <div class="container site-header__inner">
       <a class="brand" href="#top"><span class="brand__mark" aria-hidden="true">К</span> Кирпиков М.Н</a>
       <div class="site-header__actions">
+        <button type="button" class="button button--outline" id="theme-toggle" aria-pressed="false" aria-label="Тёмная тема">Тема <span id="theme-icon" aria-hidden="true">☾</span></button>
         <button type="button" class="button button--outline" id="menu-toggle" aria-controls="site-nav" aria-expanded="false">Разделы <span aria-hidden="true">↓</span></button>
       </div>
       <nav class="site-nav site-nav--dropdown" id="site-nav" aria-label="Разделы сайта" hidden>

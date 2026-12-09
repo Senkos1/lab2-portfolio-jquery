@@ -1,0 +1,138 @@
+@use "../utils/variables" as tokens;
+@use "../utils/mixins";
+
+.hero {
+  padding-block: clamp(3rem, 7vw, 6.3rem);
+
+  &__grid {
+    display: grid;
+    align-items: center;
+    gap: clamp(1.75rem, 5vw, 4rem);
+  }
+
+  h1 {
+    font-size: clamp(2.35rem, 1.35rem + 4vw, 5.2rem);
+    letter-spacing: -.062em;
+    line-height: 1;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  p:not(.eyebrow) {
+    max-width: 39rem;
+    margin-top: 1rem;
+    color: var(--muted);
+  }
+
+  &__intro {
+    font-size: clamp(1.05rem, .9rem + .55vw, 1.32rem);
+  }
+
+  &__button {
+    margin-top: 1.6rem;
+  }
+
+  @include mixins.from(tablet) {
+    &__grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    }
+
+    h1 {
+      font-size: clamp(2.45rem, 5.05vw, 5.2rem);
+    }
+  }
+}
+
+.eyebrow {
+  margin-bottom: .85rem;
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 750;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.hero-art {
+  @include mixins.center;
+  min-height: clamp(13rem, 36vw, 25rem);
+  overflow: hidden;
+  padding: 1.25rem;
+  border: 1px solid #576ce5;
+  border-radius: tokens.$radius;
+  background:
+    radial-gradient(ellipse at 82% 86%, #7385f2 0%, transparent 52%),
+    radial-gradient(ellipse at 12% 0%, #2332a0 0%, transparent 75%),
+    #3d54ce;
+
+  &__window {
+    width: min(100%, 21rem);
+    overflow: hidden;
+    border: 1px solid #aebafa;
+    border-radius: tokens.$radius-small;
+    background: #202758;
+    color: #e1e6ff;
+    box-shadow: 0 14px 36px #161e6b70;
+  }
+
+  &__bar {
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+    padding: .55rem .75rem;
+    background: #2e3772;
+    color: #c6d0ff;
+    font: .7rem/1.5 Consolas, monospace;
+  }
+
+  &__code {
+    padding: 1rem;
+    font: clamp(.8rem, 1.8vw, 1.12rem)/1.6 Consolas, monospace;
+  }
+}
+
+.skill-list, .project-list {
+  display: grid;
+  gap: 1rem;
+
+  @include mixins.from(tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include mixins.from(desktop) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.skill-list--carousel {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 42rem;
+}
+
+.contacts {
+  display: grid;
+  align-items: start;
+  gap: 1.5rem 3rem;
+
+  &__links {
+    display: grid;
+    justify-items: start;
+    gap: .65rem;
+    margin-top: 1.2rem;
+    font-style: normal;
+  }
+
+  &__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: .35rem;
+  }
+
+  @include mixins.from(tablet) {
+    &--with-form {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    }
+  }
+}

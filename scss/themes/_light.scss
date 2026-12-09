@@ -1,0 +1,17 @@
+@use "../utils/variables" as tokens;
+
+:root {
+  color-scheme: light;
+  --background: #f9f8f4;
+  --surface: #fff;
+  --tint: #eeeff7;
+  --text: #171d32;
+  --muted: #525972;
+  --border: #c9cde0;
+  --accent: #{tokens.$color-primary};
+  --accent-hover: #1d33a2;
+  --on-accent: #fff;
+  --button-active: #172a95;
+  --danger: #a42139;
+  --shadow: 0 16px 38px #1a284a1a;
+}

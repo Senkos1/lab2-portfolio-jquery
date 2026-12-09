@@ -1,0 +1,12 @@
+{
+  "name": "lab3-portfolio-scss",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sass:dev": "sass --watch scss:dist/css",
+    "sass:prod": "sass --no-source-map --style compressed scss:dist/css"
+  },
+  "devDependencies": {
+    "sass": "1.108.2"
+  }
+}

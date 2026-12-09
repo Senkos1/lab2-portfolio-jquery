@@ -1,0 +1,109 @@
+@use "../utils/variables" as tokens;
+
+.site-nav--dropdown {
+  position: absolute;
+  top: calc(100% + .4rem);
+  right: 0;
+  width: min(100%, 16rem);
+  padding: .5rem;
+  display: grid;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: tokens.$radius-small;
+  box-shadow: var(--shadow);
+}
+
+.carousel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.feedback {
+  display: grid;
+  gap: .55rem;
+  padding: clamp(1rem, 3vw, 1.8rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: tokens.$radius;
+
+  label {
+    margin-top: .5rem;
+    font-weight: 650;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: .65rem .75rem;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: tokens.$radius-small;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  [aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+
+  .button {
+    justify-self: start;
+    margin-top: .5rem;
+  }
+
+  &__error, &__status--error {
+    color: var(--danger);
+  }
+
+  &__status:not(:empty) {
+    min-height: 1.5em;
+  }
+}
+
+.project-dialog {
+  width: min(36rem, 100% - 2rem);
+  max-height: 90dvh;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: tokens.$radius;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+
+  &::backdrop {
+    background: #101528b8;
+  }
+
+  &__body {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  &__close {
+    justify-self: end;
+    min-width: 2.75rem;
+    padding: 0;
+    font-size: 1.6rem;
+  }
+
+  &__image {
+    width: 100%;
+    border-radius: tokens.$radius-small;
+  }
+}
+
+body:has(.project-dialog[open]) {
+  overflow: hidden;
+}
+
+.back-top {
+  position: fixed;
+  z-index: 4;
+  right: 1rem;
+  bottom: 1rem;
+  box-shadow: var(--shadow);
+}
