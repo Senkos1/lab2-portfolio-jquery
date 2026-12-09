@@ -1,0 +1,18 @@
+@use "sass:map";
+@use "variables" as tokens;
+
+$breakpoints: (
+  tablet: tokens.$tablet,
+  desktop: tokens.$desktop
+);
+
+@mixin from($size) {
+  @media (min-width: map.get($breakpoints, $size)) {
+    @content;
+  }
+}
+
+@mixin center {
+  display: grid;
+  place-items: center;
+}

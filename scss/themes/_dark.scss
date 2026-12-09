@@ -1,0 +1,17 @@
+@use "../utils/variables" as tokens;
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #141622;
+  --surface: #1c2031;
+  --tint: #202436;
+  --text: #f2f3fc;
+  --muted: #bac0d7;
+  --border: #4a506b;
+  --accent: #{tokens.$color-dark-primary};
+  --accent-hover: #d3dcff;
+  --on-accent: #181e3b;
+  --button-active: #a5b6fe;
+  --danger: #ff9aab;
+  --shadow: 0 16px 38px #07091466;
+}

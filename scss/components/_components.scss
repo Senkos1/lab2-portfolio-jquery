@@ -1,0 +1,139 @@
+@use "../utils/variables" as tokens;
+@use "../utils/mixins";
+
+.brand {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  color: var(--text);
+  font-weight: 750;
+  text-decoration: none;
+
+  &__mark {
+    @include mixins.center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: .55rem;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 2.75rem;
+  padding: .6rem .95rem;
+  border: 1px solid transparent;
+  border-radius: tokens.$radius-small;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+
+  &:focus-visible {
+    outline-offset: 4px;
+  }
+
+  &:active {
+    background: var(--button-active);
+  }
+
+  &--outline {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  &--outline:hover {
+    background: var(--tint);
+    border-color: var(--accent);
+  }
+
+  &--outline:active {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  &:disabled {
+    background: var(--tint);
+    border-color: var(--border);
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+}
+
+.skill-card, .project-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: tokens.$radius;
+  background: var(--surface);
+}
+
+.skill-card {
+  padding: 1.35rem;
+
+  &__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    font-weight: 700;
+  }
+
+  &__progress {
+    display: block;
+    width: 100%;
+    height: .75rem;
+    margin-block: .85rem;
+    accent-color: var(--accent);
+  }
+
+  p {
+    color: var(--muted);
+  }
+}
+
+.project-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  &__body {
+    display: grid;
+    align-content: start;
+    gap: .65rem;
+    padding: 1.2rem;
+  }
+
+  &__body p {
+    color: var(--muted);
+  }
+
+  &__body &__category {
+    color: var(--accent);
+    font-size: .79rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+  }
+
+  &__action {
+    justify-self: start;
+    align-self: end;
+    margin: 0 auto 1.2rem 1.2rem;
+  }
+}
